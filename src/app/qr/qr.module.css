@@ -1,0 +1,156 @@
+/* ============================================================
+   /qr — scan-to-connect utility page
+
+   Task surface: someone holds this up and someone else scans it.
+   The page chrome follows the theme; the code tiles never do.
+   A QR rendered light-on-dark is unreliable for phone scanners
+   (WeChat's in particular), so the tile stays white in dark mode
+   and its type uses fixed inks rather than theme tokens.
+   ============================================================ */
+
+.page {
+  padding-block: clamp(3rem, 2rem + 5vw, 6rem);
+}
+
+.head {
+  max-width: 54ch;
+}
+
+.heading {
+  font-size: clamp(1.9rem, 1.5rem + 1.9vw, 2.9rem);
+  margin-top: 1rem;
+  text-wrap: balance;
+}
+
+.lede {
+  margin-top: 1.1rem;
+  font-size: var(--text-lg);
+  line-height: 1.6;
+  color: var(--ink-700);
+  text-wrap: pretty;
+}
+
+/* --- The three codes --- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: clamp(1.25rem, 0.75rem + 2vw, 2.25rem);
+  margin-top: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.cardName {
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  color: var(--ink-900);
+}
+
+/*
+   Fixed white, both themes — see the note at the top of this file.
+   The padding is the QR quiet zone; without it scanners struggle.
+*/
+.code {
+  position: relative;
+  width: 100%;
+  max-width: 18rem;
+  aspect-ratio: 1;
+  padding: clamp(0.75rem, 0.5rem + 1vw, 1.1rem);
+  background: #ffffff;
+  border: 1px solid #e3e5ea;
+  border-radius: var(--radius);
+}
+
+/*
+   The positioning context for the code itself. `fill` resolves to inset:0 on
+   the nearest positioned ancestor and ignores padding, so the quiet zone has
+   to live outside this box, not as padding on it.
+*/
+.codeInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.codeLink {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.codeImg {
+  object-fit: contain;
+  /* No image-rendering: pixelated — these codes are downscaled from a larger
+     source, and nearest-neighbour downscaling drops modules and breaks scans. */
+}
+
+/* --- Placeholder until the real codes are supplied --- */
+
+.pending {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border: 1px dashed #b4b9c4;
+  border-radius: var(--radius-sm);
+  background: #f6f7f9;
+  color: #5d6573;
+}
+
+.pendingIcon {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.pendingLabel {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+
+.cardNote {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--ink-500);
+  text-align: center;
+  text-wrap: pretty;
+  margin-top: -0.15rem;
+}
+
+/* --- Footer line --- */
+
+.footnote {
+  margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+  font-size: var(--text-base);
+  color: var(--ink-700);
+}
+
+.footnoteLink {
+  color: var(--fg-link);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+.footnoteLink:hover {
+  text-decoration-thickness: 2px;
+}

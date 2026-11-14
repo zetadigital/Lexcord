@@ -127,6 +127,7 @@ src/
 │   │   ├── page.tsx               # People list (round avatars on #caccd3)
 │   │   └── [slug]/page.tsx        # person detail
 │   ├── legal/[slug]/              # privacy · terms · disclaimer · copyright
+│   ├── qr/                        # /qr — contact QR codes (WeChat/WhatsApp/RED), noindex
 │   └── resources/                 # Insights index (placeholder content)
 ├── components/
 │   ├── site-nav / site-footer     # header (utility bar + white nav) / footer (logo + 4 links)

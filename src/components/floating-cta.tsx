@@ -19,8 +19,9 @@ export function FloatingCta() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Redundant on the contact page itself.
-  if (pathname === "/contact") return null;
+  // Redundant on the contact page itself, and on /qr the fixed button would
+  // sit over a code that someone is trying to scan.
+  if (pathname === "/contact" || pathname === "/qr") return null;
 
   // On a practice area with its own online intake flow, the FAB sends the
   // visitor straight into the questionnaire instead of the contact form.
