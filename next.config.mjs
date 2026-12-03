@@ -12,7 +12,7 @@ import { join } from "node:path";
  * The swap applies to mail already sitting in people's inboxes too — mail
  * clients fetch the image each time the message is opened.
  */
-const HOLIDAY_SIGNATURES = false;
+const HOLIDAY_SIGNATURES = true;
 
 /**
  * Filenames swapped while HOLIDAY_SIGNATURES is on. Each one needs a twin of
