@@ -294,6 +294,29 @@ disciplined. Tokens live in `src/app/globals.css`.
 
 ---
 
+## 11b. Email signatures (`public/signatures/`)
+
+Staff Outlook signatures embed a hosted banner, e.g.
+`https://lexcord.com.au/signatures/katherine-signature.png` (1200×400, shown at 600px).
+`/signatures/install.html` is a staff-only page (noindex, not linked from the site) that
+copies a ready-made signature to the clipboard; its `STAFF` array is the authoritative
+list of names, titles, direct numbers and addresses.
+
+**Seasonal swap.** `HOLIDAY_SIGNATURES` in `next.config.mjs` rewrites every listed
+`/signatures/<file>` to `/signatures/holiday/<same file>` (1200×600, with a closure
+notice). The signature URLs never change, so nobody reinstalls anything.
+
+- To switch: flip the flag, commit, push. Vercel rebuilds in ~60s and the assets are
+  served `max-age=0, must-revalidate`, so the swap is immediate.
+- `HOLIDAY_FILES` must match `public/signatures/holiday/` exactly; the build throws if a
+  listed file is missing rather than letting a live signature 404.
+- The swap also changes images in mail already sitting in inboxes — clients refetch on
+  open. That is the point, but it means turning it on retro-dates old email.
+- **Currently ON** for the 21 Dec 2026 – 3 Jan 2027 break. Turn it back off on
+  **4 Jan 2027**.
+
+---
+
 ## 12. Content still pending from the user (don't invent — leave placeholders)
 
 - Real headshots for all team members except Elijah; per-person phone numbers.
