@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lexcord email signatures</title>
+<style>
+:root{--navy:#13213d;--mist:#caccd3;--bg:#f3f4f7;--ink:#13213d;--mut:#5a6278;--line:#dfe2e8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px)}
+header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:28px}
+h1{font:700 clamp(28px,4vw,40px)/1.1 Georgia,"Times New Roman",serif;margin:0}
+.zh{color:var(--mut);font-size:15px}
+.steps{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin-bottom:32px}
+.steps h2{font:700 20px/1.2 Georgia,serif;margin:0 0 10px}
+.steps ol{margin:0;padding-left:1.3em}.steps li{margin:0 0 8px}
+.steps li span{display:block;color:var(--mut);font-size:14px}
+.steps .tip{margin:12px 0 0;font-size:14px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card img{display:block;width:100%;height:auto;background:#fff;border-bottom:1px solid var(--line)}
+.card .missing{padding:28px 20px;color:#b3261e;font-size:14px;border-bottom:1px solid var(--line);display:none}
+.meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px}
+.who b{display:block;font-size:17px}.who span{color:var(--mut);font-size:14px;overflow-wrap:anywhere}
+button{font:600 15px/1.2 inherit;min-height:44px;padding:10px 18px;border-radius:8px;border:2px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;white-space:nowrap}
+button:focus-visible{outline:3px solid #3f59f6;outline-offset:2px}
+button.done{background:#fff;color:var(--navy)}
+footer{margin-top:32px;color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Lexcord email signatures</h1>
+      <div class="zh">Lexcord 邮件签名 · 找到你的名字，点一下复制，再粘贴进 Outlook</div>
+    </div>
+  </header>
+
+  <section class="steps" aria-labelledby="how">
+    <h2 id="how">How to install · 安装步骤</h2>
+    <ol>
+      <li>Find your name below and click <b>Copy my signature</b>.<span>在下面找到你的名字，点「Copy my signature」。</span></li>
+      <li>Open <b>Outlook on the web</b> (outlook.office.com) → Settings → Accounts → Signatures.<span>用浏览器打开网页版 Outlook → 设置 → 账户 → 签名。（请用网页版设置，Mac 版 Outlook 有时会删掉签名里的图片。）</span></li>
+      <li>Delete your old signature, click in the empty box and paste (⌘V / Ctrl+V). Save.<span>删掉旧签名，在空白框里粘贴，保存。</span></li>
+      <li>Set it as the default for <b>new messages</b> and <b>replies/forwards</b>. Save.<span>把「新邮件」和「回复/转发」的默认签名都设成它，保存。</span></li>
+      <li>Send a test email to yourself to check the picture shows.<span>给自己发一封测试邮件，确认图片能显示。</span></li>
+    </ol>
+    <p class="tip">The copied signature already includes “Kind regards,” and the confidentiality notice. 复制的内容已经包含 Kind regards 和底部的保密声明，不用另外加。</p>
+  </section>
+
+  <div class="grid" id="list"></div>
+
+  <footer>Internal page for Lexcord staff. 仅供 Lexcord 内部使用。</footer>
+</div>
+
+<script>
+{
+  const SITE = 'https://lexcord.com.au/signatures/';
+  const STAFF = [
+    {file:'elijah-signature.png', name:'Elijah Feng', title:'Principal Lawyer', phone:'+61 416 070 588 / +61 3 7054 5135', email:'elijah.feng@lexcord.com.au'},
+    {file:'elijah-immi-signature.png', name:'Elijah Feng', title:'Principal Lawyer', phone:'+61 416 070 588 / +61 3 7054 5135', email:'immi@lexcord.com.au'},
+    {file:'elijah-conveyancing-signature.png', name:'Elijah Feng', title:'Principal Lawyer', phone:'+61 416 070 588 / +61 3 7054 5135', email:'conveyancing@lexcord.com.au'},
+    {file:'katherine-signature.png', name:'Katherine Ho', title:'Principal Lawyer, Nationally Accredited Mediator', phone:'+61 466 272 964 / +61 3 7054 5135', email:'katherine.ho@lexcord.com.au'},
+    {file:'justin-signature.png', name:'Justin Ho', title:'Solicitor, Patent Attorney (Taiwan)', phone:'+61 411 863 564 / +61 3 7054 5135', email:'justin.ho@lexcord.com.au'},
+    {file:'chang-signature.png', name:'Chang Qi', title:'Solicitor', phone:'+61 450 862 046 / +61 3 7054 5135', email:'chang.qi@lexcord.com.au'},
+    {file:'taylor-signature.png', name:'Taylor Zhang', title:'Solicitor', phone:'+61 410 542 680 / +61 3 7054 5135', email:'taylor.zhang@lexcord.com.au'},
+    {file:'carol-signature.png', name:'Carol Ma', title:'Paralegal, PRC-qualified Lawyer', phone:'+61 429 227 365 / +61 3 7054 5135', email:'carol.ma@lexcord.com.au'},
+    {file:'gloria-signature.png', name:'Gloria Guo', title:'Paralegal', phone:'+61 450 911 813 / +61 3 7054 5135', email:'gloria.guo@lexcord.com.au'},
+    {file:'stella-signature.png', name:'Stella Jing', title:'Legal Assistant', phone:'+61 3 7054 5135', email:'conveyancing@lexcord.com.au'}
+  ];
+  const DISC = [
+    'This email (which includes any attachments) is confidential and may be subject to legal professional privilege. If this email has been sent to you by mistake please inform us by reply email and then delete the email, destroy any printed copy and do not disclose or use the information in it. There is no warranty that this email is error or virus free. If this is a private communication it does not represent the views of Lexcord. This email is copyright. Lexcord is not liable if an attachment is altered without its written consent. If, for any reason, we suspect that an incoming email may be virus-infected, it will be quarantined and may not reach its intended recipient. If you are concerned that your email may not reach the intended recipient at Lexcord, please request confirmation of receipt within the body of your email and resend the email if the confirmation is not received within a reasonable time.',
+    'Liability limited by a scheme approved under Professional Standards Legislation'
+  ];
+
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function signatureHTML(p) {
+    const alt = esc(`${p.name.toUpperCase()} | ${p.title} | Lexcord Lawyers | ${p.phone} | ${p.email}`);
+    const disc = DISC.map(t => `<p style="margin:12px 0 0;font-family:Aptos,Arial,Helvetica,sans-serif;font-size:8pt;line-height:11pt;color:#959595;max-width:600px">${esc(t)}</p>`).join('');
+    return `<div style="font-family:Aptos,Arial,Helvetica,sans-serif;font-size:12pt;color:#000">Kind regards,</div>` +
+      `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin-top:12px"><tbody><tr><td width="600" style="padding:0">` +
+      `<a href="https://lexcord.com.au/"><img src="${esc(SITE + p.file)}" width="600" alt="${alt}" border="0" style="display:block;border:0"></a>` +
+      `</td></tr></tbody></table>${disc}`;
+  }
+
+  function signatureText(p) {
+    return `Kind regards,\n\n${p.name}\n${p.title}\nLexcord Lawyers\n${p.phone}\n${p.email}\n\n${DISC.join('\n\n')}`;
+  }
+
+  const list = document.getElementById('list');
+  list.innerHTML = STAFF.map((p, i) => `
+    <article class="card">
+      <img src="${esc(p.file)}" alt="${esc(p.name)} signature" loading="lazy" data-i="${i}">
+      <div class="missing" id="miss-${i}">This picture is not on the website yet. 这张签名图片还没上传到网站，先别复制。</div>
+      <div class="meta">
+        <div class="who"><b>${esc(p.name)}</b><span>${esc(p.email)}</span></div>
+        <button type="button" data-i="${i}">Copy my signature</button>
+      </div>
+    </article>`).join('');
+
+  for (const img of list.querySelectorAll('img')) {
+    img.addEventListener('error', () => {
+      img.style.display = 'none';
+      document.getElementById('miss-' + img.dataset.i).style.display = 'block';
+    });
+  }
+
+  list.addEventListener('click', async e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const p = STAFF[+b.dataset.i];
+    const html = signatureHTML(p);
+    let ok = false;
+    try {
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([html], {type: 'text/html'}),
+        'text/plain': new Blob([signatureText(p)], {type: 'text/plain'})
+      })]);
+      ok = true;
+    } catch (err) {
+      // fallback: copy a rendered copy of the signature
+      const box = document.createElement('div');
+      box.style.cssText = 'position:fixed;left:-9999px;top:0';
+      box.innerHTML = html;
+      document.body.appendChild(box);
+      const r = document.createRange(); r.selectNodeContents(box);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { ok = document.execCommand('copy'); } catch (e2) {}
+      s.removeAllRanges(); box.remove();
+    }
+    for (const x of list.querySelectorAll('button')) { x.textContent = 'Copy my signature'; x.classList.remove('done'); }
+    b.textContent = ok ? 'Copied ✓ 已复制' : 'Copy failed · 请换 Chrome 再试';
+    b.classList.toggle('done', ok);
+  });
+}
+</script>
+</body>
+</html>
