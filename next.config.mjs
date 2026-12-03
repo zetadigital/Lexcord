@@ -22,6 +22,8 @@ const HOLIDAY_SIGNATURES = false;
 const HOLIDAY_FILES = [
   "carol-signature.png",
   "chang-signature.png",
+  "elijah-conveyancing-signature.png",
+  "elijah-immi-signature.png",
   "elijah-signature.png",
   "gloria-signature.png",
   "justin-signature.png",
